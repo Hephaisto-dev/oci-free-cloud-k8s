@@ -16,6 +16,8 @@ module "fluxcd" {
 
   gh_token                   = var.gh_token
   compartment_id             = var.compartment_id
+  vault_id                   = var.vault_id
+  vault_key_id               = var.vault_key_id
   github_app_id              = var.github_app_id
   github_app_installation_id = var.github_app_installation_id
   github_app_pem             = var.github_app_pem

@@ -35,6 +35,10 @@ data "oci_kms_keys" "external_secrets_key" {
   management_endpoint = data.oci_kms_vaults.external_secrets_vault.vaults[0].management_endpoint
 }
 
+locals {
+  external_secrets_key_id = var.vault_key_id != null ? var.vault_key_id : try(data.oci_kms_keys.external_secrets_key.keys[0].id, null)
+}
+
 resource "kubectl_manifest" "external_secrets_cluster_store" {
   yaml_body = <<YAML
 apiVersion: external-secrets.io/v1
@@ -46,7 +50,7 @@ spec:
     oracle:
       vault: ${var.vault_id}
       compartment: ${var.compartment_id}
-      encryptionKey: ${coalesce(var.vault_key_id, data.oci_kms_keys.external_secrets_key.keys[0].id)}
+      encryptionKey: ${local.external_secrets_key_id != null ? local.external_secrets_key_id : ""}
       region: eu-frankfurt-1
       auth:
         user: ${oci_identity_user.external_secrets.id}
@@ -62,4 +66,11 @@ spec:
             key: fingerprint
             namespace: external-secrets
 YAML
+
+  lifecycle {
+    precondition {
+      condition     = local.external_secrets_key_id != null
+      error_message = "No OCI KMS key was found. Set vault_key_id to the OCID of an existing Vault encryption key."
+    }
+  }
 }
