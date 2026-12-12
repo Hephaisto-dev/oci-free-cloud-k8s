@@ -30,5 +30,6 @@ module "ingress" {
 module "grafana" {
   source = "./modules/grafana"
 
+  tenancy_id     = var.tenancy_id
   compartment_id = var.compartment_id
 }
