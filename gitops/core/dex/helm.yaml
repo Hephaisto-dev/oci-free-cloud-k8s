@@ -32,8 +32,6 @@ spec:
       - secretRef:
           name: dex-grafana-client
       - secretRef:
-          name: dex-s3-proxy-client
-      - secretRef:
           name: dex-envoy-client
     replicaCount: 2
     https:
@@ -68,11 +66,6 @@ spec:
           redirectURIs:
             - https://storage.flll.top/oauth2/callback
             - https://prometheus.flll.top/oauth2/callback
-        - name: S3Proxy
-          IDEnv: s3proxy.client-id
-          secretEnv: s3proxy.client-secret
-          redirectURIs:
-            - https://s3.flll.top/auth/dex/callback
         - name: Grafana
           IDEnv: grafana.client-id
           secretEnv: grafana.client-secret
