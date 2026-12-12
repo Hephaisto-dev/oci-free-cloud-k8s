@@ -5,6 +5,7 @@ provider "registry.terraform.io/hashicorp/local" {
   version = "2.5.2"
   hashes = [
     "h1:IyFbOIO6mhikFNL/2h1iZJ6kyN3U00jgkpCLUCThAfE=",
+    "h1:JlMZD6nYqJ8sSrFfEAH0Vk/SL8WLZRmFaMUF9PJK5wM=",
     "zh:136299545178ce281c56f36965bf91c35407c11897f7082b3b983d86cb79b511",
     "zh:3b4486858aa9cb8163378722b642c57c529b6c64bfbfc9461d940a84cd66ebea",
     "zh:4855ee628ead847741aa4f4fc9bed50cfdbf197f2912775dd9fe7bc43fa077c0",
@@ -55,7 +56,7 @@ provider "registry.terraform.io/massdriver-cloud/jq" {
 
 provider "registry.terraform.io/oracle/oci" {
   version     = "9.1.0"
-  constraints = ">= 4.67.3, ~> 9.1.0"
+  constraints = ">= 4.67.3, >= 8.14.0, ~> 9.1.0"
   hashes = [
     "h1:1HO99sZCku+lTts6QJEga6m7Gu8AnyE/vmwrb9Ag9GM=",
     "h1:7cgX1tu6LckGhl+t4HbohnGda6AwlUgbGXEGFArkWZA=",
