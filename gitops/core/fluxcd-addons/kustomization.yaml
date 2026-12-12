@@ -7,5 +7,4 @@ resources:
   - receiver.yaml
   - provider.yaml
   - alert.yaml
-  - podmonitor.yaml
   - httproute.yaml

@@ -1,0 +1,14 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: envoy-gateway-config
+  namespace: flux-system
+spec:
+  interval: 1h
+  path: ./gitops/core/envoy-gateway/config
+  prune: true
+  dependsOn:
+    - name: envoy-gateway
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

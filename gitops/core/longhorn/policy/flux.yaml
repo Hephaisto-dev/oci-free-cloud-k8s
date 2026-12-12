@@ -1,0 +1,15 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: longhorn-policy
+  namespace: flux-system
+spec:
+  interval: 1h
+  path: ./gitops/core/longhorn/policy
+  prune: true
+  dependsOn:
+    - name: longhorn
+    - name: envoy-gateway
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
