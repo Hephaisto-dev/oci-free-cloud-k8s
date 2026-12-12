@@ -1,11 +1,11 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: wildcard-nce-wtf
+  name: wildcard-flll-top
 spec:
   dnsNames:
-    - "*.nce.wtf"
+    - "*.flll.top"
   issuerRef:
     name: letsencrypt
     kind: ClusterIssuer
-  secretName: wildcard-nce-wtf-tls-cert
+  secretName: wildcard-flll-top-tls-cert

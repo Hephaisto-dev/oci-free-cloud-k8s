@@ -7,7 +7,7 @@ spec:
     - name: contour-gateway
       namespace: contour
   hostnames:
-    - "img.nce.wtf"
+    - "img.flll.top"
   rules:
     - matches:
         - path:
